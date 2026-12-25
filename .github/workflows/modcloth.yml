@@ -1,0 +1,33 @@
+name: ModCloth design ideals
+on:
+  push:
+    paths:
+      - 'notes/modcloth.m2'
+      - '.github/workflows/modcloth.yml'
+  pull_request:
+    paths:
+      - 'notes/modcloth.m2'
+      - '.github/workflows/modcloth.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  design:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify checked out revision
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+      - name: Install Macaulay2
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends macaulay2
+      - name: Verify the display calculation
+        run: M2 --script notes/modcloth.m2
