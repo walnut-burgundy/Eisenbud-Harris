@@ -2,13 +2,13 @@ name: ModCloth design ideals
 on:
   push:
     paths:
-      - 'notes/modcloth.m2'
-      - 'notes/modcloth.md'
+      - 'notes/modcloth*.m2'
+      - 'notes/modcloth*.md'
       - '.github/workflows/modcloth.yml'
   pull_request:
     paths:
-      - 'notes/modcloth.m2'
-      - 'notes/modcloth.md'
+      - 'notes/modcloth*.m2'
+      - 'notes/modcloth*.md'
       - '.github/workflows/modcloth.yml'
 
 permissions:
@@ -18,6 +18,11 @@ jobs:
   design:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    env:
+      PIPES_HEAD: 5f4f4c4dba34b993040af6f233bf4a5e04f7199e
+      ECONOMETRICIAN_HEAD: 08b880af179782f95649be0fc6705cb8e8c2bb05
+      ITHON_HEAD: 74ab6d6044b07b76a910978437a34a6b5ac6acda
+      FLEXIBLE_PIPES_RUNS_ROOT: ${{ github.workspace }}/receipts
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -27,9 +32,69 @@ jobs:
         env:
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+      - name: Check out isomorphisms/flexible-pipes
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: isomorphisms/flexible-pipes
+          ref: ${{ env.PIPES_HEAD }}
+          path: pipes
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/run-pipeline-legacy.py
+            /pipelines/modcloth-pooled.json
+      - name: Check out bl4ckb4ll/econometrician
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: bl4ckb4ll/econometrician
+          ref: ${{ env.ECONOMETRICIAN_HEAD }}
+          path: statistics
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /notes/three-factor-displays/check_pooled.pi
+      - name: Check out dilapidated-shed/ithon
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: dilapidated-shed/ithon
+          ref: ${{ env.ITHON_HEAD }}
+          path: frontend
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ithon
+            /ithon_host.py
+            /Lib/ithon_static.py
+            /Lib/ithon_frontend.py
+            /Lib/ithon_run.py
+      - name: Confirm dependency revisions
+        run: |
+          test "$(git -C pipes rev-parse HEAD)" = "$PIPES_HEAD"
+          test "$(git -C statistics rev-parse HEAD)" = "$ECONOMETRICIAN_HEAD"
+          test "$(git -C frontend rev-parse HEAD)" = "$ITHON_HEAD"
       - name: Install Macaulay2
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends macaulay2
-      - name: Verify the display calculation
-        run: M2 --script notes/modcloth.m2
+          M2 --version
+      - name: Check both Macaulay2 calculations against the independent enumeration
+        env:
+          ITHON_CHECK_RECEIPT: ${{ runner.temp }}/ithon-check.txt
+        run: |
+          python3 pipes/scripts/run-pipeline-legacy.py modcloth-pooled \
+            --param "m2=$(command -v M2)" \
+            --param "design=$GITHUB_WORKSPACE/notes/modcloth.m2" \
+            --param "measurement=$GITHUB_WORKSPACE/notes/modcloth-pooled.m2" \
+            --param "ithon=$GITHUB_WORKSPACE/frontend/ithon" \
+            --param "check=$GITHUB_WORKSPACE/statistics/notes/three-factor-displays/check_pooled.pi" \
+            --param "observed=$FLEXIBLE_PIPES_RUNS_ROOT/modcloth-pooled-$GITHUB_RUN_ID/02-measurement/stdout.bin"
+          jq -e --arg pin "$PIPES_HEAD" '
+            .repository_commit == $pin and .status == "PASS" and
+            [.stages[].name] == ["design","measurement","check-tables"] and
+            all(.stages[]; .exit_code == 0)
+          ' "$FLEXIBLE_PIPES_RUNS_ROOT/modcloth-pooled-$GITHUB_RUN_ID/receipt.json"
+          grep -Fx 'Matched all four Macaulay2 rows' "$FLEXIBLE_PIPES_RUNS_ROOT/modcloth-pooled-$GITHUB_RUN_ID/03-check-tables/stdout.bin"
+          cat "$ITHON_CHECK_RECEIPT"
+      - name: Show stage output including failures
+        if: always()
+        run: cat "$FLEXIBLE_PIPES_RUNS_ROOT/modcloth-pooled-$GITHUB_RUN_ID"/*/std*.bin
