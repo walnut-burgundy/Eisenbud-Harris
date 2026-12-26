@@ -53,23 +53,27 @@ assert(symmetricDouble > mostDouble and symmetricDouble < 3/20);
 load(currentFileDirectory | "modcloth-settings.m2");
 oldMeans = {10,10,10,10,9,9,11};
 pairShares = {2/5,2/5,2/5,1/4,1/4,1/4};
-assert(modclothBounds(pairShares,oldMeans,10,false) == {{-10,1/3}});
-assert(modclothBounds(pairShares,oldMeans,10,true) == {{-5/3,-1/15}});
-assert(modclothBounds(pairShares,oldMeans,1001/100,true) == {{-7/5,1/25}});
-assert(modclothBounds(pairShares,oldMeans,101/10,false) == {{-10,90}});
-assert(modclothBounds(pairShares,oldMeans,101/10,true) == {{1,1}});
+assert(modclothBounds(pairShares,oldMeans,10,false) == {-10,1/3});
+assert(modclothBounds(pairShares,oldMeans,10,true) == {-5/3,-1/15});
+assert(modclothBounds(pairShares,oldMeans,1001/100,true) == {-7/5,1/25});
+assert(modclothBounds(pairShares,oldMeans,101/10,false) == {-10,90});
+assert(modclothBounds(pairShares,oldMeans,101/10,true) == {1,1});
 assert(modclothBounds(pairShares,oldMeans,90,true) == {});
 assert(modclothBounds({0,0,0,1,0,0},oldMeans,10,false) == {});
-assert(modclothBounds({0,0,0,0,0,0},oldMeans,10,true) == {{-10,90}});
-assert(modclothBounds({1,1,0,1,0,0},oldMeans,13,true) == {{3,3}});
+assert(modclothBounds({0,0,0,0,0,0},oldMeans,10,true) == {-10,90});
+assert(modclothBounds({1,1,0,1,0,0},oldMeans,13,true) == {3,3});
 
 -- Change just the share of black. The B axis, not the A or C axis,
 -- now permits a larger upper endpoint. Check the equality case as well.
-upperGain = blackShare -> max apply(modclothBounds(
-    {2/5,blackShare,2/5,1/4,1/4,1/4},oldMeans,10,true), band -> band#1);
+upperGain = blackShare -> (modclothBounds(
+    {2/5,blackShare,2/5,1/4,1/4,1/4},oldMeans,10,true))#1;
 assert(upperGain(5/12) == 0);
 assert(upperGain(21/50) == 1/85);
 assert(upperGain(9/20) == 1/10);
+
+-- Asymmetric reports where no single split gives both endpoints.
+-- In units of 1/22 the allowed mass of 110 runs from 3 through 5.
+assert(modclothBounds({14/22,11/22,8/22,5/22,6/22,2/22},oldMeans,10,true) == {9/5,7/3});
 
 -- Label, mass of 110, gain numerator, mass with at least two accessories.
 -- The other implementation counts words from dice and reconstructs cells.

@@ -1,10 +1,11 @@
 -- Exact bounds on the effect of adding A when B is present and C absent.
 -- Inputs are rational probabilities for A, B, C, AB, AC, BC and rates
 -- per 100 in order 000 001 010 011 100 101 111, then the pooled rate.
--- Output is a union of closed intervals. {} means incompatible inputs.
+-- Output is the sharp closed interval. {} means incompatible inputs.
 -- See modcloth-pooled.md for the assignment and stability assumptions.
 
 modclothBounds = (shares, knownRates, overall, atMostThree) -> (
+    if not (atMostThree === true or atMostThree === false) then error "specify true or false for atMostThree";
     if #shares != 6 or #knownRates != 7 then error "need six shares and seven rates";
     if not all(join(shares,knownRates,{overall}), value ->
         (class value === QQ or class value === ZZ)) then error "use exact rational inputs";
@@ -49,7 +50,13 @@ modclothBounds = (shares, knownRates, overall, atMostThree) -> (
     bands := if atMostThree then apply(axes,axisInterval) else {{leastMass,mostMass}};
     bands = select(bands, band -> band#0 <= band#1);
     -- When h=0 fits, the missing display may have any response.
-    if any(bands, band -> band#0 == 0) then return {{-baseline,100-baseline}};
+    if any(bands, band -> band#0 == 0) then return {-baseline,100-baseline};
     gainAt := mass -> offset/mass + slope - baseline;
-    unique apply(bands, band -> sort apply(band,gainAt))
+    if #bands == 0 then return {};
+    -- Before clipping, all three intervals contain the table with equal
+    -- products on even and odd cells. Their union stays connected after
+    -- clipping by the common rate constraints. See modcloth-pooled.md.
+    smallest := min apply(bands, band -> band#0);
+    largest := max apply(bands, band -> band#1);
+    sort {gainAt(smallest),gainAt(largest)}
     );
