@@ -28,6 +28,14 @@ To see the necessity, suppose a probability P is drawn and the three observation
 
 There is a substantive choice here. Randomly permuting a fixed display can give a symmetric law. Drawing the three slots with a shared random probability places additional restrictions on the report. Allowing a signed mixing measure would lose the inequalities we need.
 
+## Seigal and Montúfar, Theorem 1.1 and Corollary 1.3
+
+An assignment distribution with three binary slots has eight cells. One setting with independent slots gives a product distribution. Allow the shop to pick a setting first and use a different probability for each slot in each setting. The smallest number of settings needed is the nonnegative tensor rank.
+
+For each slot, split the cells according to whether the slot is empty or filled. Look at the determinant of each resulting two-by-two table. The authors' Corollary 1.3 says that a mixture of at most three product laws exists exactly when **some** split has its two determinants both nonnegative or both nonpositive. Zeros count either way. The quantifier matters when the margins differ. This statement for mixtures holds even on the boundary of the probability simplex.
+
+Applying the criterion to assignment tables leaves the response means completely unrestricted. Restricting a tensor of purchases instead would describe a different experiment.
+
 ## Eisenbud examples already in this repository
 
 In the [cusp example](../books/eisenbud-commutative-algebra/notes/05-worked-examples.md), retaining both the square and the cube of a parameter lets us recover the parameter by division away from zero. Adjoining it in the normalization leaves the field of fractions unchanged. If only its square is measured, that square already generates a polynomial ring in one variable. Recovering the parameter generically enlarges the field. The positive real branch supplies information a polynomial equation cannot encode.
