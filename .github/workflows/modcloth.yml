@@ -3,10 +3,12 @@ on:
   push:
     paths:
       - 'notes/modcloth.m2'
+      - 'notes/modcloth.md'
       - '.github/workflows/modcloth.yml'
   pull_request:
     paths:
       - 'notes/modcloth.m2'
+      - 'notes/modcloth.md'
       - '.github/workflows/modcloth.yml'
 
 permissions:

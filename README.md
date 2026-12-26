@@ -47,6 +47,10 @@ The important chain is not simply “algebra, then geometry.” Keep explicit tr
 - Chow groups/rings and Chern classes → intersection theory;
 - excess intersection and degeneracy loci → the concrete enumerative problems of *3264 and All That*.
 
+## Econometric examples
+
+[Should the shop show both pairs of shoes?](notes/modcloth.md) returns to the ModCloth post. Two regressions agree on every recorded display and give opposite answers about the missing one. A [Macaulay2 experiment](notes/modcloth.m2) checks the design ideals and the effect of keeping all pairwise totals fixed.
+
 ## Repository rule
 
 Source records first; source-specific notes second; synthesis only after the source trail exists. Do not mirror copyrighted books unless the copyright holder explicitly permits redistribution. Link to publisher, author, DOI, library, or an authorized free edition instead.
