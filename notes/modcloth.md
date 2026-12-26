@@ -25,6 +25,14 @@ Start with **all** the terms 1, a, b, c, ab, ac, bc, abc. In this 0/1 coding on 
 
 The other two pairs, ac and bc, can already be evaluated on the faces b = 0 and a = 0 respectively. Neither requires 110. Dropping abc says the two differences are equal. Dropping ab says the first difference is zero. Keeping both leaves only their sum determined. A rule that admits every subterm of abc still leaves this problem. Admitting a term also leaves its coefficient free to be zero.
 
+The shop can ask a narrower question than which terms to retain. The observed change from 011 to 111 is +1. Removing the purse changes that comparison by $-\beta_{abc}$, so
+
+$
+m_{110}-m_{010} = 1 - \beta_{abc}.
+$
+
+An independently justified upper bound on $\beta_{abc}$ below one purchase per 100 would favour adding gold. A lower bound above one would favour leaving the slot blank. Equality gives a tie. The seven means supply neither bound. A useful report can tell the shop precisely which claim about the purse would justify the choice, and leave it open when nobody can defend that claim.
+
 ## The design ideal
 
 Write D for the seven recorded codes. The difference f − g is twice the indicator h = ab(1 − c) of the missing display. In the polynomial ring ℚ[a,b,c],
@@ -68,6 +76,8 @@ Suppose a future batch must keep every two-way assignment table fixed. Can it co
 Fix any pair of bits. The two remaining counts must change by opposite amounts. Walking along the edges of the cube forces every change to be an integer multiple of v. All integer steps between any two feasible tables keep the entries nonnegative. Thus v and its reverse connect every table with those margins. This proves the Markov basis assertion here by hand.
 
 The same v annihilates the seven columns through degree two and has dot product −1 with abc. **Changing the batch by v changes its expected total purchases by −$\beta_{abc}$ / 100**, assuming a stable mean per assignment and no spillovers. This batch comparison differs from changing only 010 to 110. It gives zero for f and −0.02 for g. If 110 is forbidden, every permitted change with these margins is zero.
+
+[Try the schedule in Econometrician](https://github.com/bl4ckb4ll/econometrician/tree/e2add265a39bb134c03e6770561998256cdf85ad/notes/three-factor-displays). Change the proposed count for 111 from two to one. The same 110 still distinguishes the two forecasts, but filling it now empties 111 if we preserve the margins. To cover all eight the shop must relax a constraint or plan a different batch.
 
 For the hierarchical model with facets ab, ac, bc, the margins are the three pair tables. Choosing those constraints on assignments imposes no restriction on the three-way term in the dress response. The store must supply a reason to keep them. The mathematics can then tell us exactly which experiment remains possible.
 
