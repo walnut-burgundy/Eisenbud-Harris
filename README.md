@@ -51,6 +51,8 @@ The important chain is not simply “algebra, then geometry.” Keep explicit tr
 
 [Should the shop show both pairs of shoes?](notes/modcloth.md) returns to the ModCloth post. Two regressions agree on every recorded display and give opposite answers about the missing one. A [Macaulay2 experiment](notes/modcloth.m2) checks the design ideals and the effect of keeping all pairwise totals fixed.
 
+[Which regression terms follow from the measurements?](notes/modcloth-research.md) The shop later retained pair summaries and total sales. Under specified conditions these can force the three-way term. [Try other reports](notes/modcloth-pooled.md#trying-other-reports) or see [when a square root is compulsory](notes/modcloth-powers.md).
+
 ## Repository rule
 
 Source records first; source-specific notes second; synthesis only after the source trail exists. Do not mirror copyrighted books unless the copyright holder explicitly permits redistribution. Link to publisher, author, DOI, library, or an authorized free edition instead.

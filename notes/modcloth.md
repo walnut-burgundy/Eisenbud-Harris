@@ -4,6 +4,8 @@ A shopper sees a cocktail dress beside black shoes. Should the shop fill the emp
 
 [Regression on Complexes III: Modcloth](https://isomorphismes.wordpress.com/2013/03/03/regression-on-complexes-iii-modcloth/) asks what happens to sales of one item when we change the others, including the possibility of leaving space empty. It compares combinations of objects to faces of a complex and ends by mentioning Markov bases. Here is one way to make that last connection precise. **The experiment and numbers below are invented.**
 
+[Continue the experiment](modcloth-pooled.md) with an overall sales rate and pair summaries, or see the [research record](modcloth-research.md) for the question about powers.
+
 ## The comparison the coefficients stand for
 
 Hold the dress, prices and slot positions fixed. In a proposed experiment, randomly assign each eligible visitor once. Record the assigned display and whether the visitor buys the dress during that visit. Keep visits without a purchase. Let a, b, c indicate a gold pair, a black pair and a purse in their respective slots. Zero leaves the slot blank. Assignment, successful loading and the first item noticed are three different observations.
@@ -27,9 +29,9 @@ The other two pairs, ac and bc, can already be evaluated on the faces b = 0 and 
 
 The shop can ask a narrower question than which terms to retain. The observed change from 011 to 111 is +1. Removing the purse changes that comparison by $-\beta_{abc}$, so
 
-$
+$$
 m_{110}-m_{010} = 1 - \beta_{abc}.
-$
+$$
 
 An independently justified upper bound on $\beta_{abc}$ below one purchase per 100 would favour adding gold. A lower bound above one would favour leaving the slot blank. Equality gives a tie. The seven means supply neither bound. A useful report can tell the shop precisely which claim about the purse would justify the choice, and leave it open when nobody can defend that claim.
 
