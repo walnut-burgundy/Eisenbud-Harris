@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which regression terms does the measurement justify?</title>
+<style>
+:root{--paper:#fbf8f0;--ink:#27211e;--wine:#782943;--light:#ece3d7;--line:#d7cab9;--muted:#67594f;--teal:#0e605b;--white:#fffdf8;--sans:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html{font-size:17px}body{margin:0;color:var(--ink);background:var(--paper);font:1.09rem/1.55 Georgia,"Times New Roman",serif}
+main{max-width:820px;margin:0 auto;padding:2.1rem clamp(16px,5vw,52px) 4rem}
+header{border-top:6px solid var(--wine);padding-top:1.1rem}h1,h2,h3,p{margin:0 0 1rem}h1,h2{font-weight:normal;line-height:1.09;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.15rem,5vw,3.25rem);margin-top:1rem}h2{font-size:clamp(1.68rem,4vw,2.15rem);margin-top:.55rem}h3{font:bold 1rem/1.4 var(--sans);margin-top:1.6rem}
+.dek{font-size:1.15em;color:#58463f}section{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.5rem}
+.kicker,nav,button,select,summary,.small,figcaption,label,table,output,footer,svg text{font-family:var(--sans)}
+.kicker{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--wine)}
+a{color:var(--wine);text-underline-offset:.15em;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;font-size:.88rem;margin-top:1rem}
+.box{border:1px solid var(--line);background:var(--white);padding:clamp(12px,3vw,22px);margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.88rem;line-height:1.33;margin:.7rem 0 1rem}
+th,td{text-align:right;padding:.42rem .35rem;border-bottom:1px solid var(--light);vertical-align:middle}
+th{color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}td:first-child,th:first-child{text-align:left}
+.small,figcaption,footer{font-size:.84rem;color:var(--muted);line-height:1.5}
+.eq{font-size:1.1em;line-height:1.45;color:var(--wine);border-left:3px solid var(--wine);padding-left:.8rem;margin:.9rem 0 1.15rem;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600;font-size:.95rem;color:var(--wine);padding:.75rem 0}
+details{border-top:1px solid var(--line);margin:1rem 0}details p,details li{font-size:.95em}li{margin-bottom:.62rem}ol,ul{padding-left:1.35rem}
+figure{margin:.8rem 0}svg{width:100%;display:block;height:auto}.controls{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+button,select{background:var(--white);border:1px solid #a89182;color:var(--ink);padding:.55rem .6rem;min-height:42px;border-radius:4px;font-size:.84rem;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{color:white;background:var(--wine);border-color:var(--wine)}
+label{font-size:.9rem;font-weight:600;display:block}input[type=range]{accent-color:var(--wine);width:100%;margin:.6rem 0;height:24px}
+output{font-weight:650;font-variant-numeric:tabular-nums;color:var(--teal)}.pos{color:var(--wine)}.neg{color:var(--teal)}
+.cap{margin-top:.6rem;margin-bottom:.35rem}.bar{width:25%}.bar i{display:block;background:currentColor;height:8px}
+code{font-size:.88em;overflow-wrap:anywhere}
+@media(max-width:460px){html{font-size:16px}main{padding-top:1rem}table{font-size:.81rem}td,th{padding:.38rem .19rem}#joint{font-size:.73rem}.long{font-size:.76rem}}
+@media print{body{background:white;font-size:11pt}main{padding:0}nav,input,button{display:none}details>*{display:block!important}summary{list-style:none}.box,table,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}a{color:inherit}}
+</style></head>
+<body><main>
+<header><div class="kicker">Walnut &amp; Burgundy &nbsp; / &nbsp; Research note</div>
+<h1>Which regression terms does the measurement justify?</h1>
+<p class="dek">A shop can record every product it shows and still erase the entire experiment. A linkage can force a square root before anyone takes a reading.</p>
+<nav><a href="#order">Order of display</a><a href="#ballots">5,738 ballots</a><a href="#power">Fractional powers</a><a href="#replay">Computation</a></nav>
+</header><noscript><p class="small">The tables show the initial values. Interactive changes require JavaScript.</p></noscript>
+<section id="order"><div class="kicker">01 &nbsp; / &nbsp; Six displays</div>
+<h2>What survives after allowing every item its own position effect?</h2>
+<p>Keep the dress fixed. Reveal gold shoes (G), black shoes (B) and a purse (P), one at a time. Randomly assign one of the six orders to each eligible visitor. Measure purchases of the dress per 100 assigned visits. All six pages end up with the same products. If the log records only their presence, every row is 111. The treatment is the assigned reveal order. What a shopper noticed first is a separate measurement.</p>
+<p>Suppose each item contributes an arbitrary amount depending on whether it appears first, second or third. There is exactly <em>one</em> comparison, up to scale, that cancels every such contribution.</p>
+<div class="box">
+<div class="kicker">A balanced comparison</div>
+<table aria-label="Matched display orders"><thead><tr><th>Group A</th><th>Group B</th></tr></thead><tbody>
+<tr><td>G → B → P</td><td>G → P → B</td></tr>
+<tr><td>B → P → G</td><td>B → G → P</td></tr>
+<tr><td>P → G → B</td><td>P → B → G</td></tr>
+</tbody></table>
+<p>Every item appears in each position once on each side. Add the three order means in A and subtract the three in B. Call the difference D.</p>
+<label for="model">Try a synthetic response rule</label>
+<select id="model"><option value="pair">Gold precedes black</option><option value="middle">Gold appears second</option><option value="rank">Gold appears earlier</option><option value="cycle">Orders in group A</option></select>
+<p class="small cap" id="rule">Base rate 10. Add 3 when gold appears before black.</p>
+<table aria-label="Synthetic purchase rates and fitted rates"><thead><tr><th>Order</th><th>Rate</th><th>Position fit</th><th>Residual</th></tr></thead><tbody id="fits"><tr><td>GBP</td><td>13</td><td>12.5</td><td>+0.5</td></tr><tr><td>BPG</td><td>10</td><td>9.5</td><td>+0.5</td></tr><tr><td>PGB</td><td>13</td><td>12.5</td><td>+0.5</td></tr><tr><td>GPB</td><td>13</td><td>13.5</td><td>−0.5</td></tr><tr><td>BGP</td><td>10</td><td>10.5</td><td>−0.5</td></tr><tr><td>PBG</td><td>10</td><td>10.5</td><td>−0.5</td></tr></tbody></table>
+<output id="dif" aria-live="polite">D = +3</output>
+<p class="small cap" id="explain">One pair alone produces the entire departure from the position model.</p>
+</div>
+<p>The first example uses just one pair. Gold precedes black twice in A and once in B. Awarding three extra purchases per 100 for that pair alone gives D = 3. A nonzero D can rule out exact additivity by position. It cannot establish that all three items must interact.</p>
+<details><summary>Why that comparison is unique</summary>
+<p>Fix an item and its position. The two orders containing that placement differ by swapping the other two items. To cancel the placement their weights must be opposites. Every transposition fixes one placement, and transpositions connect all six orders. Choosing the weight on GBP therefore fixes the other five.</p>
+<p>Under permutation of item labels, the constant functions account for one dimension. Two copies of the two-dimensional standard representation account for four more. Together these are the position model. The sign representation accounts for the remaining dimension. With equal weight per order the residual at each order is its sign times D/6. Renaming two items reverses the sign convention, leaving the fitted values unchanged after the same relabeling. The physical identities stay distinct.</p>
+<p>With unequal replication, define the contrast on order means first. A fit weighted by visitor counts generally gives different residuals. Sampling error can produce a nonzero empirical D.</p>
+</details>
+<h3>Does the answer survive a fourth product?</h3>
+<p>Add a term for each question of the form “Did this item precede that one?” For this calculation an item appears once, and its position is its rank within the sequence. The two families overlap because an item’s rank is one plus the number of other items preceding it.</p>
+<div class="box">
+<div class="kicker">Dimensions of fitted tables</div>
+<table class="long" aria-label="Exact column ranks"><thead><tr><th>Items</th><th>Orders</th><th>Position</th><th>Pairs</th><th>Both</th><th>Left over</th></tr></thead><tbody id="ranks"><tr><td>3</td><td>6</td><td>5</td><td>4</td><td>6</td><td>0</td></tr><tr><td>4</td><td>24</td><td>10</td><td>7</td><td>13</td><td>11</td></tr><tr><td>5</td><td>120</td><td>17</td><td>11</td><td>23</td><td>97</td></tr></tbody></table>
+<p class="small cap" id="rankcheck">All models include the constant. The complete set of orders is used.</p>
+</div>
+<p>With three items the combined specification fits every table of order means. Even a perfect fit cannot test it. With four items there are eleven independent directions in which the data can contradict it.</p>
+<details><summary>Proof for any number of items</summary>
+<p>Write n for the number of distinct items. Work with all n! orders, one unrestricted real mean per order. Each possible item-position pair supplies a column. Adding a common amount to a row or column of the coefficient matrix adds a constant to every prediction. Conversely, if the prediction is constant, exchanging any two items in any two slots shows that every two-by-two alternating difference of the coefficient matrix is zero. The entries must then be a row effect plus a column effect. This gives position dimension 1 + (n − 1)².</p>
+<p>Use one before/after indicator per unordered pair. An adjacent swap changes just that pair. Thus the indicators and the constant are independent and their dimension is 1 + n(n − 1)/2.</p>
+<p>Suppose a table has both descriptions separately. Compare x then y in the first two slots with y then x. In the pair description the difference depends only on x and y. In the position description it is rₓ − rᵧ, where rᵢ is the contribution for i in slot one minus its contribution in slot two. Hence all the pair coefficients must be differences of item scores. The same swap difference at every adjacent pair of slots is produced by minus the sum of each score times its item’s rank. Since adjacent swaps connect all orders, the two functions agree up to a constant.</p>
+<p>Conversely a linear sum of ranks has both descriptions. The n ranks have constant sum, and adjacent swaps rule out any further dependence with the constant. The intersection therefore has dimension n. Add the two dimensions and subtract n to get “Both.”</p>
+<p>For n = 4, give the even orders a bonus. The alternating contrast over all 24 orders cancels each position term and every before/after term. For each term one can swap two uninvolved items to reverse parity while preserving the term. The bonus survives.</p>
+</details></section>
+<section id="ballots"><div class="kicker">02 &nbsp; / &nbsp; Published observations</div>
+<h2>The same digits give +290 or −96</h2>
+<p>In the 1980 American Psychological Association election, 5,738 complete ballots ranked five candidates. Diaconis specifies that the <em>i</em>th digit gives the rank awarded to candidate i. Thus <b>24153</b> puts candidate 3 first, then 1, 5, 2 and 4. Read as a list instead, the same string puts candidate 2 first.</p>
+<p>Diaconis and Eriksson illustrate their table with 54321. Reversing a list twice restores it, so that example works under either convention. Their published candidate-by-rank totals give a stronger test. Candidate 3 was first on 1,609 ballots, or 28.04%. The wrong reading gives 1,313, or 22.88%.</p>
+<p>Keep only the relative order of candidates 1, 2 and 3. Use the comparison from the shop, replacing G, B and P by those labels. Here we sum frequencies of ballots. These are descriptive counts, with no randomized treatment or claim about the partial ballots.</p>
+<div class="box">
+<div class="controls"><button type="button" id="correct" aria-pressed="true">Rank by candidate</button><button type="button" id="wrong" aria-pressed="false">Misread as a list</button></div>
+<table id="countTable" aria-label="Relative orders of three candidates"><thead><tr><th>Order</th><th>Group</th><th>Count</th><th class="bar">Size</th></tr></thead><tbody id="counts"><tr><td>123</td><td>A</td><td>976</td><td><div class="pos bar" style="width:100%"><i style="width:69.71428571428571%"></i></div></td></tr><tr><td>231</td><td>A</td><td>665</td><td><div class="pos bar" style="width:100%"><i style="width:47.5%"></i></div></td></tr><tr><td>312</td><td>A</td><td>1373</td><td><div class="pos bar" style="width:100%"><i style="width:98.07142857142857%"></i></div></td></tr><tr><td>132</td><td>B</td><td>969</td><td><div class="neg bar" style="width:100%"><i style="width:69.21428571428571%"></i></div></td></tr><tr><td>213</td><td>B</td><td>952</td><td><div class="neg bar" style="width:100%"><i style="width:68%"></i></div></td></tr><tr><td>321</td><td>B</td><td>803</td><td><div class="neg bar" style="width:100%"><i style="width:57.357142857142854%"></i></div></td></tr></tbody></table>
+<output id="result" aria-live="polite">D = 3014 − 2724 = +290</output><p id="interpret" class="small cap">Published convention. Candidate 3 has the most first places among complete ballots.</p>
+</div>
+<p>Taking the inverse of a full permutation preserves its sign. Here inversion changes <em>which three entries are selected</em> before forming the contrast. That is where the reversal occurs.</p>
+<h3>What do the candidate-by-rank totals discard?</h3>
+<p>Consider only the six complete rankings with candidates 4 and 5 in first and second place respectively. Each of the other three candidates occupies each of the last three positions once in group A and once in group B. Moving equal counts from each A row to each B row preserves all 25 entries of the full five-candidate position table.</p>
+<div class="box">
+<label for="shift">Hypothetical shift per row &nbsp; <output id="amount">0</output></label>
+<input id="shift" type="range" min="0" max="49" value="0" step="1">
+<div class="controls"><button type="button" data-step="0">Original</button><button type="button" data-step="48">48 per row</button><button type="button" data-step="49">49 per row</button></div>
+<table aria-label="Six affected full ballot codes"><thead><tr><th>Rank code</th><th>Order of 1–3</th><th>Actual</th><th>Trial</th></tr></thead><tbody id="trial"><tr><td>34512</td><td>123</td><td>133</td><td>133</td></tr><tr><td>53412</td><td>231</td><td>49</td><td>49</td></tr><tr><td>45312</td><td>312</td><td>54</td><td>54</td></tr><tr><td>35412</td><td>132</td><td>61</td><td>61</td></tr><tr><td>43512</td><td>213</td><td>84</td><td>84</td></tr><tr><td>54312</td><td>321</td><td>67</td><td>67</td></tr></tbody></table>
+<output id="switch" aria-live="polite">D = 290 − 6 × 0 = +290</output><p id="preserved" class="small cap">25 of 25 position totals unchanged. Published data.</p></div>
+<p>At 48 the contrast is +2. At 49 it is −4. The latter is the last feasible step along this direction because code 53412 occurs 49 times. Only the starting table represents the published ballots.</p>
+<h3>What would be enough to recover it?</h3>
+<p>For each ballot, score +1 if 1 precedes 2 and −1 otherwise. Repeat for 2 before 3 and 3 before 1. The sum is +1 in A and −1 in B. On the actual complete ballots the three pairwise margins give</p>
+<div class="eq">D = 898 − 552 − 56 = 290.</div>
+<p>Every one of the 25 position totals can stay fixed while D changes sign. Three pairwise preference totals and the ballot count determine D exactly. Which part looks like an interaction depends on what the analyst calls a main effect.</p>
+<details><summary>Check the aggregation</summary>
+<p>The input was Table 1 in Diaconis and Eriksson. All 120 distinct permutations were checked and their counts sum to 5,738. Grouping by digit position and rank reproduces all 25 entries of Table 2 after truncating percentages to one decimal place.</p>
+<p>For each rank code, sort candidates 1, 2 and 3 by their respective digits. To simulate the mistaken reading, drop digits 4 and 5 and keep the others in their printed order. The cross-tabulation below counts ballots by the two resulting orders. The buttons above select row or column sums.</p>
+<table id="joint" aria-label="Rows are correct orders and columns are misread orders"><thead><tr><th>↓ / →</th><th>123</th><th>231</th><th>312</th><th>132</th><th>213</th><th>321</th></tr></thead><tbody><tr><td>123</td><td>231</td><td>265</td><td>133</td><td>187</td><td>53</td><td>107</td></tr><tr><td>231</td><td>124</td><td>179</td><td>113</td><td>148</td><td>44</td><td>57</td></tr><tr><td>312</td><td>30</td><td>392</td><td>257</td><td>38</td><td>467</td><td>189</td></tr><tr><td>132</td><td>270</td><td>168</td><td>61</td><td>365</td><td>34</td><td>71</td></tr><tr><td>213</td><td>45</td><td>58</td><td>230</td><td>50</td><td>264</td><td>305</td></tr><tr><td>321</td><td>28</td><td>37</td><td>200</td><td>43</td><td>201</td><td>294</td></tr></tbody></table>
+<p>The two codings illustrate a data-processing error. The sources specify the intended convention. These calculations extend the published example and make no claim of a newly discovered election result.</p>
+</details></section>
+<section id="power"><div class="kicker">03 &nbsp; / &nbsp; A forced exponent</div>
+<h2>Which power belongs in the regression?</h2>
+<p>A two-link arm has lengths 2 and 1. Its endpoint is a horizontal distance d from the base. Write Δ = 3 − d for the shortfall from full extension. The elbow has signed height h. The two distance equations in the <a href="https://github.com/walnut-burgundy/fulton/blob/5ae8ae3a5ca7e827c8208daa42839ae4e8233e65/notes/cnc-constraint-fibers.md">Fulton example</a> imply</p>
+<div class="eq">h² = (9 − d²)(d² − 1) / (4d²).</div>
+<p>Since 9 − d² = Δ(3 + d), dividing by Δ and taking d to 3 gives 4/3. Hence the height magnitude starts with (2/√3)√Δ. A regression of squared height instead starts with (4/3)Δ. Pooling the two signs equally makes the signed mean zero for every d.</p>
+<div class="box">
+<label for="deficit">Shortfall from full extension &nbsp; <output id="delta">0.1</output></label>
+<input type="range" id="deficit" min="0" max="6" step="0.05" value="1">
+<svg viewBox="0 0 340 186" role="img" aria-label="Both elbow positions for the chosen endpoint">
+<path d="M20 93H320" stroke="#b1a295" stroke-dasharray="3 4"/>
+<path stroke="#782943" stroke-width="3" fill="none" id="topArm" d="M20 93L199.01896551724138 60.19436046749367L283.9 93"/><path stroke="#0e605b" stroke-width="2.5" fill="none" id="bottomArm" d="M20 93L199.01896551724138 125.80563953250633L283.9 93"/>
+<path stroke="#65574c" stroke-dasharray="3 3" fill="none" id="heightMark" d="M199.01896551724138 60.19436046749367V125.80563953250633"/><circle cx="20" cy="93" r="4" fill="#29231e"/><circle id="endpoint" cx="283.9" cy="93" r="4" fill="#29231e"/><circle id="peak" cx="199.01896551724138" cy="60.19436046749367" r="4" fill="#782943"/><circle id="trough" cx="199.01896551724138" cy="125.80563953250633" r="4" fill="#0e605b"/>
+<text x="9" y="112" fill="#67594f" font-size="11">base</text><text id="endLabel" x="275.9" y="112" font-size="11" fill="#67594f">end</text>
+</svg>
+<table aria-label="Response as the distance approaches three"><thead><tr><th>Response</th><th>Current</th><th>At Δ/4</th><th>Limiting ratio</th></tr></thead><tbody id="powers"><tr><td>|h|</td><td>0.3605</td><td>0.182</td><td>1/2</td></tr><tr><td>h²</td><td>0.12996</td><td>0.033124</td><td>1/4</td></tr><tr><td>Mean ±h</td><td>0</td><td>0</td><td>—</td></tr></tbody></table>
+<p class="small">The ratio compares the value at Δ/4 with the value at Δ as Δ approaches zero. The equally pooled signed mean is identically zero, so its ratio is undefined. Drawing uses the same scale in both directions.</p>
+</div>
+<h3>A local rule with precise hypotheses</h3>
+<p>Follow one real analytic branch on one side of a point. Suppose the measured input change starts with a nonzero multiple of tᵐ and the output change with a nonzero multiple of tⁿ, where m and n are positive integers. Eliminating t makes the leading output magnitude a constant times the input magnitude to the power <b>n/m</b>. A smooth change of parameter with nonzero derivative preserves the orders. An integral leading power can still be followed by fractional powers, as in y = x + x√x. Squaring the measured output changes them.</p>
+<p>For an algebraic plane curve in characteristic zero, normalization and Newton–Puiseux theory supply the local parametrizations over the complex numbers. The physical domain still has to select an admissible real branch. This determines the first power given the relation and measurements. It supplies no grounds for assuming an unknown response is algebraic.</p>
+<details><summary>Why seeing a doubled point is insufficient</summary>
+<p>Consider three families with input x ≥ 0. At x = 0 they all give exactly the same equation y² = 0, including the multiplicity. Away from the endpoint their positive solutions disagree.</p>
+<table><thead><tr><th>Relation</th><th>Positive solution</th><th>Exponent</th></tr></thead><tbody><tr><td>y² = x</td><td>√x</td><td>1/2</td></tr><tr><td>y² = x²</td><td>x</td><td>1</td></tr><tr><td>y² = x³</td><td>x√x</td><td>3/2</td></tr></tbody></table>
+<p>The third relation is the cusp in the <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/b3a22b6555c658ab5c4b39a253a2c36a952dd7a4/books/eisenbud-commutative-algebra/notes/05-worked-examples.md#example-c--the-cusp-and-normalization">Eisenbud notes</a>. Its normalization gives x = t² and y = t³. The parameter t is already the rational expression y/x away from the origin. With only x recorded, adjoining √x requires additional information about the branch. Normalizing the line with coordinate x alone would leave it unchanged.</p>
+</details>
+<details><summary>A cost function with a forced square root</summary>
+<p>A panel has positive length ℓ, width w, area A = ℓw and aspect ratio r = ℓ/w. Which term represents a charge per unit of the designated edge? To recover ℓ as Aᵖrᑫ for all positive dimensions requires p + q = 1 and p − q = 0. The unique answer is p = q = 1/2. A charge per unit of surface uses A. A contract with both charges supplies both terms before any rates are estimated.</p>
+<p>If the records instead contain A and w, the edge is A/w. If only A survives, panels with equal area can have different edge lengths. Allowing every possible power of A cannot repair that omission.</p>
+<p>More generally, suppose the instruments record monomials of independently variable positive quantities, with integral powers. List the exponents of each instrument as a vector. For a monomial target, its exponent vector must lie in their rational span for exact recovery. Taking logarithms proves necessity by varying along a direction invisible to all the instruments. Solving the resulting linear equations proves sufficiency. The least positive integer multiplying the target vector into the integer span gives the smallest common denominator required by a monomial reconstruction. This is a statement about the measurement equations, with no noise model.</p>
+</details></section>
+<section id="replay"><div class="kicker">04 &nbsp; / &nbsp; Repeating the investigation</div>
+<h2>What should a future calculation have to show?</h2>
+<p>Start with the choice someone must make and two accounts that would change it. State which quantities were assigned, which were observed and which were lost in recording. Then give the mathematical procedure a specific question.</p>
+<table><thead><tr><th>Given</th><th style="text-align:left">Result to demand</th></tr></thead><tbody>
+<tr><td>Finite rows and proposed terms</td><td style="text-align:left">Exhibit a dependency or prove full rank. Show whether the requested decision is unchanged along the null space.</td></tr>
+<tr><td>Orders of named items</td><td style="text-align:left">Identify the comparisons killed by the summary. Test the same comparison against a different plausible summary.</td></tr>
+<tr><td>Exact polynomial mechanism</td><td style="text-align:left">Eliminate hidden quantities. Check excluded denominators, real branches and leading orders against the original equations.</td></tr>
+<tr><td>Only a finite list of noisy measurements</td><td style="text-align:left">Name the additional assumption or experiment. Exact interpolation on distinct inputs alone cannot separate a fractional law from a polynomial.</td></tr>
+</tbody></table>
+<p>For the last row, any finite set of distinct positive inputs admits a polynomial taking exactly the square-root values on those inputs. For binary presence indicators all positive powers give the same column. Enlarging a list of powers can therefore accomplish nothing for two quite different reasons.</p>
+<h3>Repository evidence</h3>
+<p class="small">Reviewed 25 December 2026. The exact rank calculations and ballot analysis here are independent calculations. The links document earlier work.</p>
+<ul>
+<li><a href="https://github.com/walnut-burgundy/fulton/issues/1">Fulton’s permutation regression question</a> suggests testing three and four items. The <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/b3a22b6555c658ab5c4b39a253a2c36a952dd7a4/books/fulton-harris-representation-theory/README.md">Fulton–Harris volume entry</a> is bibliographic. Section 1 above works out a specific case prompted by the <a href="https://isomorphismes.wordpress.com/2013/03/03/regression-on-complexes-iii-modcloth/">original ModCloth post</a>.</li>
+<li>The <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/952f50bd35bb706526453af2a578d79b06ed6592/notes/modcloth.md">seven-display example</a> and <a href="https://github.com/bl4ckb4ll/econometrician/blob/e2add265a39bb134c03e6770561998256cdf85ad/notes/three-factor-displays/README.md">schedule check</a> are on separate branches. The <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/actions/runs/51868463638">Macaulay2 run</a> checked the design ideals directly. The <a href="https://github.com/bl4ckb4ll/econometrician/actions/runs/51868360873">Ithon run</a> checked allocations.</li>
+<li>The <a href="https://github.com/walnut-burgundy/fulton/blob/5ae8ae3a5ca7e827c8208daa42839ae4e8233e65/sources/fulton-intersection-theory/experiments/case-a-arm.m2">arm script</a> verifies the polynomial identity for h². The limiting powers above follow by hand. The <a href="https://github.com/isomorphisms/flexible-pipes/blob/dc42c20be6f951f8abc341a6deafc7bc8d14e9ff/docs/fulton-cnc-acceptance.md">Flexible Pipes route</a> runs specified Macaulay2 scripts and <a href="https://github.com/isomorphisms/ai-ci/blob/1b5f0e73913c199fb4571e000feaae8ba12ad44e/research/fulton-cnc-01/README.md">independent checks</a>. It <a href="https://github.com/walnut-burgundy/fulton/actions/runs/38604050231/job/115990263143">passed on the Fulton default revision</a>. A <a href="https://github.com/walnut-burgundy/fulton/actions/runs/50686409725/job/156403382846">later run on another branch</a> reached Macaulay2 version 1.22 but failed fetching Grease. The <a href="https://github.com/walnut-burgundy/fulton/blob/5ae8ae3a5ca7e827c8208daa42839ae4e8233e65/.github/workflows/cnc-acceptance.yml">workflow</a> still filters pushes to main, although the default branch is fulton.</li>
+</ul>
+<p>A useful next check for an automated route would supply both rank codings, the original rank totals and the self-inverse example 54321. It should reject the incorrect coding even though it preserves the number of ballots and passes the example. A second check should supply the three equations with the same double point. An answer based on multiplicity alone should fail.</p>
+<h3>Reading trail</h3>
+<ol class="small">
+<li>Persi Diaconis, <a href="https://www2.stat.duke.edu/~scs/Courses/Stat376/Papers/DiaconisSpectralRanked.pdf#page=5">A Generalization of Spectral Analysis with Application to Ranked Data</a> (1989), p. 952. This specifies the rank convention and the complete-ballot population.</li>
+<li>Persi Diaconis and Nicholas Eriksson, <a href="https://arxiv.org/pdf/math/0405060#page=2">Markov Bases for Noncommutative Fourier Analysis of Ranked Data</a>, Tables 1, 2 and <a href="https://arxiv.org/pdf/math/0405060#page=8">6</a>. Source of the 120 frequencies, the marginal cross-check and the three-item move.</li>
+<li>Hans-Peter Piepho and Emlyn R. Williams, <a href="https://arxiv.org/pdf/2101.10769#page=3">Regression Models for Order-of-Addition Experiments</a>, equations 1 and 2. Their pairwise ±1 coding spans the same space with an intercept as the indicators used here.</li>
+<li>E. R. García Barroso, P. D. González Pérez and P. Popescu-Pampu, <a href="https://math.univ-lille1.fr/~popescu/2020-Combinatorics-plane-curve-singularities.pdf#page=14">The Combinatorics of Plane Curve Singularities</a>, §1.2.3, on parametrizations and orders. M. Michałek and B. Sturmfels, <a href="https://math.berkeley.edu/~bernd/gsm211.pdf#page=131">Invitation to Nonlinear Algebra</a>, §8.1, on monomial maps and lattices.</li>
+</ol>
+</section><footer>The note contains the aggregated counts. All interactive calculations run locally. Only the reference links require a network connection. The shop rates are illustrative. The ballot counts and the exact linkage equations have the sources given above.</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const sum=a=>a.reduce((s,x)=>s+x,0);
+function check(x,message){if(!x)throw new Error(message)}
+const signed=x=>x>0?'+'+x:String(x).replace('-','−');
+const signs=[1,1,1,-1,-1,-1];
+const codes=["123","231","312","132","213","321"];
+const orders=codes.map(w=>Array.from(w,d=>"GBP"[Number(d)-1]).join(""));
+const diff=v=>sum(v.map((x,i)=>signs[i]*x));
+function row(items){return '<tr>'+items.map(s=>'<td>'+s+'</td>').join("")+'</tr>'}
+function fit(){
+ const model=el('model').value;
+ const options={
+ pair:["Base rate 10. Add 3 when gold appears before black.",s=>s.indexOf("G")<s.indexOf("B")?3:0,"One pair alone produces the entire departure from the position model."],
+ middle:["Base rate 10. Add 3 when gold occupies the middle slot.",s=>s[1]==="G"?3:0,"The position model fits exactly. A sum of pairwise ordering terms alone cannot isolate a middle slot."],
+ rank:["Base rate 10. Add 1 for each item after gold.",s=>2-s.indexOf("G"),"Either model fits. The number of items after gold is a sum of two pairwise indicators."],
+ cycle:["Base rate 10. Add 3 for orders in group A.",(s,i)=>i<3?3:0,"Even this rule has a pairwise description on three items. Count the comparisons G before B, B before P and P before G. Two hold in A and one in B."]
+ };
+ const [rule,bonus,explanation]=options[model];
+ const v=orders.map((s,i)=>10+bonus(s,i)),d=diff(v);
+ el('rule').textContent=rule;
+ el('fits').innerHTML=v.map((x,i)=>row([orders[i],x,x-signs[i]*d/6,signed(signs[i]*d/6)])).join("");
+ el('dif').textContent="D = "+signed(d);
+ el('explain').textContent=explanation;
+}
+el('model').onchange=fit;fit();
+const joint=[[231,265,133,187,53,107],[124,179,113,148,44,57],[30,392,257,38,467,189],[270,168,61,365,34,71],[45,58,230,50,264,305],[28,37,200,43,201,294]];
+const original=joint.map(sum),misread=codes.map((_,i)=>sum(joint.map(r=>r[i])));
+check(sum(original)===5738&&diff(original)===290&&diff(misread)===-96,'Ballot totals');
+el('joint').innerHTML='<thead><tr><th>↓ / →</th>'+codes.map(c=>'<th>'+c+'</th>').join("")+'</tr></thead><tbody>'+joint.map((r,i)=>row([codes[i],...r])).join('')+'</tbody>';
+function display_ballots(correct){
+ const v=correct?original:misread;
+ el('correct').setAttribute("aria-pressed",String(correct));el('wrong').setAttribute("aria-pressed",String(!correct));
+ el('counts').innerHTML=v.map((c,i)=>row([codes[i],i<3?'A':'B',c,'<div class="'+(i<3?'pos':'neg')+' bar" style="width:100%"><i style="width:'+c/14+'%"></i></div>'])).join("");
+ el('result').textContent="D = "+sum(v.slice(0,3))+" − "+sum(v.slice(3))+" = "+signed(diff(v));
+ el('interpret').textContent=correct?"Published convention. Candidate 3 has the most first places among complete ballots.":"Deliberately incorrect reading. It puts candidate 2 first most often and fails the published totals.";
+}
+el("correct").onclick=()=>display_ballots(true);el("wrong").onclick=()=>display_ballots(false);display_ballots(true);
+const fullCodes=['34512','53412','45312','35412','43512','54312'],start=[133,49,54,61,84,67];
+function shift(){
+ const k=Number(el('shift').value),counts=start.map((v,i)=>v-signs[i]*k);
+ const cells=Array(25).fill(0);
+ const trial=[...original];
+ el('trial').innerHTML=fullCodes.map((w,i)=>{
+  const order=[1,2,3].sort((a,b)=>Number(w[a-1])-Number(w[b-1])).join('');
+  trial[codes.indexOf(order)]+=counts[i]-start[i];
+  Array.from(w).forEach((d,j)=>cells[j*5+Number(d)-1]+=counts[i]-start[i]);
+  return row([w,order,start[i],counts[i]]);
+ }).join("");
+ const unchanged=cells.filter(x=>x===0).length;
+ check(unchanged===25&&Math.min(...counts)>=0&&diff(trial)===290-6*k,'Shift failed');
+ el("amount").textContent=k;el("switch").textContent="D = 290 − 6 × "+k+" = "+signed(diff(trial));
+ el("preserved").textContent=unchanged+" of 25 position totals unchanged. "+(k===0?"Published data.":"Hypothetical table.");
+}
+el('shift').oninput=shift;
+document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{el('shift').value=b.dataset.step;shift()});shift();
+function arm(){
+ const gap=10**(-Number(el('deficit').value)),d=3-gap;
+ const square=g=>g*(6-g)*((3-g)**2-1)/(4*(3-g)**2);
+ const h=Math.sqrt(square(gap)), x=(d*d+3)/(2*d), scale=91, ox=20+scale*x, end=20+scale*d, upper=93-scale*h,lower=93+scale*h;
+ el('delta').textContent=Number(gap.toPrecision(4));
+ el('topArm').setAttribute('d','M20 93L'+ox+' '+upper+'L'+end+' 93');
+ el('bottomArm').setAttribute('d','M20 93L'+ox+' '+lower+'L'+end+' 93');
+ el('heightMark').setAttribute('d','M'+ox+' '+upper+'V'+lower);
+ for(const [name,y] of [['peak',upper],['trough',lower]]){el(name).setAttribute('cx',ox);el(name).setAttribute('cy',y)}
+ el('endpoint').setAttribute('cx',end);el('endLabel').setAttribute('x',end-8);
+ const fmt=x=>Number(x.toPrecision(5));
+ el('powers').innerHTML=row(['|h|',fmt(h),fmt(Math.sqrt(square(gap/4))),'1/2'])+row(['h²',fmt(square(gap)),fmt(square(gap/4)),'1/4'])+row(['Mean ±h',0,0,'—']);
+}
+el('deficit').oninput=arm;arm();
+
+// Integer elimination with row-content reduction preserves rank over Q.
+function permutations(items){
+ if(!items.length)return [[]];
+ return items.flatMap(x=>permutations(items.filter(y=>y!==x)).map(p=>[x,...p]));
+}
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){let t=a%b;a=b;b=t}return a}
+function rational_rank(rows){
+ const a=rows.map(r=>r.map(BigInt)),cols=a[0].length;
+ let count=0;
+ for(let j=0;j<cols&&count<a.length;j++){
+  let pivot=count;
+  while(pivot<a.length&&a[pivot][j]===0n)pivot++;
+  if(pivot===a.length)continue;
+  [a[pivot],a[count]]=[a[count],a[pivot]];
+  for(let i=count+1;i<a.length;i++){
+   const factor=a[i][j];if(factor===0n)continue;
+   let content=0n;
+   for(let k=j;k<cols;k++){
+    a[i][k]=a[count][j]*a[i][k]-factor*a[count][k];content=gcd(content,a[i][k]);
+   }
+   if(content>1n)for(let k=j+1;k<cols;k++)a[i][k]/=content;
+  }
+  count++;
+ }
+ return count;
+}
+function dimensions(n){
+ const labels=Array.from({length:n},(_,i)=>i);
+ const sequences=permutations(labels);
+ const positions=sequences.map(p=>[1,...labels.flatMap(i=>labels.map(j=>Number(p[j]===i)))]);
+ const pairs=sequences.map(p=>[1,...labels.flatMap(i=>labels.slice(i+1).map(j=>Number(p.indexOf(i)<p.indexOf(j))))]);
+ const a=rational_rank(positions),b=rational_rank(pairs);
+ const c=rational_rank(positions.map((r,i)=>r.concat(pairs[i])));
+ check(a===1+(n-1)**2&&b===1+n*(n-1)/2&&c===a+b-n,"Unexpected column rank");
+ return [n,sequences.length,a,b,c,sequences.length-c];
+}
+const rows=[3,4,5].map(dimensions);
+el('ranks').innerHTML=rows.map(row).join('');
+el('rankcheck').textContent="Checked by exact integer elimination on all orders. Every model includes a constant.";
+</script></body></html>

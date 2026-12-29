@@ -1,0 +1,13 @@
+PASS all 256 binary verdict tables reconstructed. Veto supports 011 and 100.
+PASS 20 downward-closed families among 256, counting the zero subspace.
+PASS previous example. 601 tables, 564 compatible. All four published rows checked.
+J1 hidden   feasible d [-10,-25/9] U [34/9,170/3]
+J1 13/40   feasible d [34/9,170/3]
+J1 4/11   feasible d [-10,-10] U [68/13,34]
+J1 3/8   feasible d [-10,-15/2] U [6,30]
+J1 37/88   feasible d [-10,-145/42] U [58/3,58/3]
+J1 7/16   feasible d [-10,-25/9]
+PASS 1216 distinct vertex witnesses checked via all 8 cells, all 12 margins and both sales totals.
+At x=1/4, y=3/8 gives d=6, e=-2 and totals 197/20, 101/10.
+At x=1/4, y=3/20 gives d=-15/2, e=5/2 and totals 197/20, 101/10.
+PASS exact

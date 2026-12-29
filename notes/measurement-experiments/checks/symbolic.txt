@@ -1,0 +1,7 @@
+Design. det=1. Recorded rank=7. AB=ABC on seven points. Pair-margin kernel checked.
+Power. Path has zero elimination ideal. Triangle gives t^2 = uvw. Lattice index 2.
+Campaigns. Hidden x,y eliminate to zero. Adding d=e gives the unit ideal.
+At J1=3/8 elimination gives d+3e=0. Fixing y gives (6,-2) or (-15/2,5/2).
+Generator. Symbolic moments verified, including h=3z/20.
+Fulton. Elbow limit 4/3. Offset crossing (0,41/32) with regular factors 9/25.
+PASS symbolic

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does ABC require AB? · Interaction models</title>
+<style>
+:root{--ink:#202930;--paper:#fbf9f3;--teal:#005d59;--loss:#952f45;--edge:#cfcfc5;--soft:#eeefe7;--muted:#515e63;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);overflow-wrap:break-word;font:18px/1.58 Georgia,'Times New Roman',serif}
+main,nav,header,footer{width:min(calc(100% - 38px),795px);margin:auto}
+header{padding:38px 0 24px;border-top:7px solid var(--teal)}
+nav, .sans, .tag, h3, .num, button, th, caption, figcaption, .note, summary, footer, .table, .legend, .source, .kicker {font-family:system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:14px;padding:15px 0;border-block:1px solid var(--edge)}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--loss)}.kicker,.num{color:var(--teal);font-weight:720;font-size:12px;letter-spacing:.11em;text-transform:uppercase}
+h1,h2{font-weight:500;letter-spacing:-.032em;text-wrap:balance;margin:.27em 0}
+h1{font-size:clamp(39px,6.5vw,67px);line-height:1.06}h2{font-size:clamp(29px,4.7vw,41px);line-height:1.13}
+h3{font-size:18px;margin:1.7em 0 .45em;line-height:1.3}
+p{margin:.78em 0}.lede{font:21px/1.46 Georgia,serif;margin-bottom:.3em}
+section{padding:32px 0 28px;border-bottom:1px solid var(--edge);scroll-margin-top:12px}
+.note,figcaption,footer,.source{font-size:14px;line-height:1.53;color:var(--muted)}footer{padding:25px 0 48px}
+.formula,.callout{border-left:3px solid var(--teal);background:var(--soft);padding:13px 18px;margin:17px 0;overflow-wrap:anywhere}
+.formula{font-family:'Cambria Math',Georgia,serif;font-size:1.08em;line-height:1.55}
+figure{margin:1.35em 0;padding:20px;background:white;border:1px solid var(--edge);border-radius:6px;break-inside:avoid}
+figure h3{margin:0 0 12px}.table{overflow-x:auto;font-size:15px;margin:1em 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid var(--edge);padding:.48em .55em;vertical-align:top}th{color:var(--teal);font-weight:660} .nums td,.nums th{white-space:nowrap;text-align:right}.nums tr>:first-child{text-align:left}
+td:first-child{font-weight:600} .gain{color:var(--teal)}.loss{color:var(--loss)}
+code{font: .88em/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+button{color:var(--ink);background:white;border:1px solid #a5afae;font-size:15px;padding:.54em .8em;margin:0 .19em .32em 0;border-radius:5px;cursor:pointer;font-variant-numeric:tabular-nums}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible{outline:3px solid #c97900}
+svg{width:100%;height:auto;display:block}#values{line-height:1.4;font-size:1.18em;font-variant-numeric:tabular-nums}
+details{border-block-start:1px dotted #adb4ae;padding:.6em 0;margin-top:1em}summary{font-weight:650;cursor:pointer;color:var(--teal);font-size:16px}li{margin:.44em 0}ol,ul{padding-left:1.35em}
+.source li{margin-bottom:10px}.nobr{white-space:nowrap} .mark{background:#fff3d1}.smallhead{font-weight:600;color:var(--ink);margin:0 0 .4em}
+@media(max-width:580px){body{font-size:17px} header{padding:24px 0 18px}.lede{font-size:19px}figure{padding:13px 11px}.table{font-size:13px}th,td{padding:.45em .38em}.formula{font-size:1em;padding:10px 12px}button{min-height:42px}section{padding:26px 0}}
+@media print{body{font-size:11pt;background:white}nav,button,.controls{display:none}details>*,details:not([open])>*{display:block!important}section{padding:14px 0}h2,h3{break-after:avoid}.table,.formula,tr{break-inside:avoid}a{color:inherit}figure{padding:9pt}.source, .note,footer,figcaption{font-size:9pt}main,header,footer{width:100%}}
+</style></head><body>
+<header><div class="kicker">Interaction models &nbsp; / &nbsp; Research note &nbsp; / &nbsp; 26 December 2026</div>
+<h1>When does ABC require AB?</h1>
+<p class="lede">Imagine that a purse is always in the photograph. Should your model still describe the sales of the dress when only the two pairs of shoes vary? Requiring that it do so can force a whole family of regression terms. It says nothing yet about which coefficients the shop can measure.</p></header>
+<nav aria-label="Sections"><a href="#question">Original questions</a><a href="#classes">Hierarchy</a><a href="#verdict">Judgments</a><a href="#shop">The eighth display</a><a href="#campaigns">Two campaigns</a><a href="#powers">Powers</a><a href="#evidence">Code &amp; evidence</a></nav>
+<main>
+<section id="question"><div class="num">01 &nbsp; / &nbsp; The measurements</div>
+<h2>What was the shopper comparing?</h2>
+<p>A shopper looking at a dress beside black shoes may already be picturing the gold shoes she owns. Putting a gold pair on the page gives her a comparison and may take another comparison away. The <a href="https://isomorphismes.wordpress.com/2013/03/03/regression-on-complexes-iii-modcloth/">ModCloth essay</a> asks what a change of display does to sales. It also asks who supplied the context. A randomized display and a sales receipt can answer the first question while leaving the second open.</p>
+<p>The question has a history. A <a href="https://isomorphismes.wordpress.com/2011/10/28/interdependent-regression-complexity/">2011 essay</a> asks why a short formula in one description should count as simple. The <a href="https://isomorphismes.wordpress.com/2012/05/03/data-size-vs-quality/">Book of Kells example</a> supplies a harder objection. An exact transcription of the words can omit the knotwork. A richer analysis of the transcription still has no access to the knots.</p>
+
+<p>The econometric question was why someone would write A, B, C and ABC, leave out AB, AC and BC, or try only integral powers. A cusp might give good reason to expect a fractional power. Could the geometry specify what belongs in the model before the observations run out?</p>
+<p class="note">The display rates, verdict rules and new campaign releases below are examples. All shopping decisions in these examples are hypothetical.</p>
+<div class="callout"><strong>An identification test.</strong> Specify admissible situations, what gets recorded, and the question to answer. The record determines the answer exactly when any two situations with the same record have the same answer. Necessity follows by giving a proposed decoder the same input twice. For sufficiency, assign each attainable record the common answer of its preimages. Those preimages form its <em>fiber</em>.</div>
+<p>For a linear report R and a linear target L on an unrestricted vector space, this says ker R ⊆ ker L, or equivalently that L belongs to the row space of R. For bounded rates or a yes/no question about a sign, test the actual feasible fiber. An algebraic closure or an interval spanning its extremes may add impossible answers.</p>
+</section>
+<section id="classes"><div class="num">02 &nbsp; / &nbsp; A characterization</div>
+<h2>Why a simplicial complex appears</h2>
+<p>Keep gold shoes A, black shoes B and purse C distinct. Each is either absent or present. Suppose the proposed model is a linear space of response tables on <em>all</em> displays. Impose the following condition on the class.</p>
+<div class="callout">If a table belongs to the class, fixing any named factor to either level and ignoring its old value produces a table in the same class. The new table repeats the chosen slice along the fixed direction.</div>
+<p>Apply it to ABC. With C always present, the rule becomes AB. Fix B instead and it becomes AC. Continue until every subset is present. The operation never exchanges shoes with a purse. It expresses a requirement on what the family of models can describe in a fixed context.</p>
+<p><strong>Binary theorem.</strong> The linear classes closed under all these fixings are exactly the spans of square-free monomials indexed by downward-closed families of subsets. Thus for a given complete response table the <em>least</em> such class containing it is the downward closure of its nonzero terms. The empty family gives the zero space. With an intercept these families are the usual hierarchical models.</p>
+<h3>Proof, including the case where ABC is buried in a sum</h3>
+<p>Write m(T) for the response when precisely the items in T are present. A monomial indexed by S is one exactly when S ⊆ T. The expansion and its inverse are</p>
+<div class="formula">m(T) = ∑<sub>S ⊆ T</sub> β<sub>S</sub><br>β<sub>S</sub> = ∑<sub>T ⊆ S</sub> (−1)<sup>|S|−|T|</sup> m(T).</div>
+<p>This is Möbius inversion. In the second sum every proper subset contribution cancels in pairs, by toggling a still unused element of S. It proves existence and uniqueness over ℚ for rational-valued tables and over ℝ for real-valued tables.</p>
+<p>Let Pᵢ replace bit i by zero. On a monomial Pᵢ kills the term if it involves i, and leaves it alone otherwise. To isolate S apply I − Pᵢ for each member of S and Pᵢ for every other bit. These operations commute. Linearity and closure keep the result inside the class. If β<sub>S</sub> ≠ 0, divide it out. Fixing selected members at one now gives every divisor. Conversely, fixing a bit sends any such monomial to itself, zero or a divisor. This proves both directions.</p>
+<p>The analogous theorem holds for finite named levels under all independent level maps. Anchor each factor at one reference level, use indicators for its other levels and isolate the subset of active factors. To extract one specific indicator product, precompose in each active factor with the map taking the selected level to itself and everything else to the anchor. Closure under all independent maps of levels gives the full interaction block by relabeling. This is the crossed-factor case of <a href="https://www.stat.uchicago.edu/~pmcc/reports/factorial_models.pdf#page=12">Peter McCullagh’s product-monoid theorem, §5</a>.</p>
+<h3>Which premise did the work?</h3>
+<p>Only permit turning an item off. The span of 1, A, B, C and ABC survives and all pairs can be missing. Only permit swaps of the two levels within each factor. The constant, the three centered main effects and the product (2A−1)(2B−1)(2C−1) are closed under those swaps, with no independent pair block. This last product does contain pair terms when expanded in raw bits. The meaning of “term” matters.</p>
+<p>On three binary factors there are 256 choices of centered monomials, counting the empty selection. Independent bit flips act by distinct signs, and averaging the flips with the corresponding signs isolates each monomial. Exactly 20 choices are closed also under fixing, counting the zero class. No law of regression requires a store to accept the stronger premise. An effect that operates only when all three items are present can have table ABC with every lower coefficient zero.</p>
+<h3>The part that survives a change of reference level</h3>
+<p>Write Vᵢ for functions on the levels of factor i and 𝟙ᵢ for its subspace of constants. For a complete product of finite sets, the table space is the tensor product of the Vᵢ. Remove, by quotient, the sum of all tables that miss at least one factor. What remains is canonically</p>
+<div class="formula">(V₁ / 𝟙₁) ⊗ ⋯ ⊗ (Vₙ / 𝟙ₙ).</div>
+<p>The natural map kills exactly the tensors with a constant in some slot and their sums. Extend the constant in each factor to a basis to see that the remaining products give a basis on both sides. The quotient needs no reference level or weighting. A particular representative can be chosen by anchoring or by centering with a specified measure. For three binary factors the quotient is one-dimensional. For factors with kᵢ levels it has dimension ∏(kᵢ−1).</p>
+<p>In a two-by-two table the comparison is the change on adding A with B present minus the change on adding A with B absent. Its vanishing survives interchanging the levels. Changing the response scale is another matter. The positive entries (1, 2, 3, 6) in order 00, 01, 10, 11 have additive contrast 2 and multiplicative ratio 1. Their logarithms are additive. The recorded quantity and the question determine which comparison applies.</p>
+</section>
+<section id="verdict"><div class="num">03 &nbsp; / &nbsp; Categorical judgments</div>
+<h2>A triple term with no triple reason</h2>
+<p>Consider a hypothetical order review. A records an invalid shipping address, B an order above a threshold and C an unverified account. Reject on A alone, or on B and C together. The verdict describes a decision rule. It cannot show which orders were fraudulent.</p>
+<div class="formula">Reject = A ∨ (B ∧ C).<br>Indicator of rejection = A + BC − ABC.</div>
+<p>The subtraction prevents counting the same verdict twice. The minimal sufficient sets of cues are {A} and {B,C}. No one needs all three. More sharply, a rule where any one of the three suffices and one requiring all three have <em>identical</em> top coefficients of +1. Their minimal grounds are completely different.</p>
+<p>If adding cues can never undo a verdict, the unique family of minimal sufficient sets determines every response. A set produces the verdict exactly when it contains one of the minimal sets. This follows by discarding cues until none can be removed. The proof uses monotonicity, which may fail once contextual information can reverse a judgment. A complete yes/no table also cannot recover the order in which a listener considered the cues.</p>
+<p>For arbitrary verdict labels another precise question is whether the change of verdict with one cue is the same across contexts. Give each label a distinct formal basis symbol [verdict] in a free abelian group. Take a difference of differences of these symbols. It vanishes exactly when the two diagonals have identical multisets of labels. This is the universal additive test because any map of labels into an abelian group extends uniquely by addition. It assigns no severity or distance. A nonzero result still needs interpretation.</p>
+<h3>What does a reversal reveal?</h3>
+<p>Suppose a delivery time of three days elicits suspicion for a local order and approval for an international one. Here are two possible completions of those observations. The columns show whether the reviewer saw the delivery time. Everything else about each order stays fixed.</p>
+<div class="table"><table><thead><tr><th>Completion</th><th>Context</th><th>Time omitted</th><th>Time shown</th></tr></thead><tbody>
+<tr><td>I</td><td>Local order</td><td>Suspicion</td><td>Suspicion</td></tr>
+<tr><td>I</td><td>International order</td><td>Approval</td><td>Approval</td></tr>
+<tr><td>II</td><td>Local order</td><td>Approval</td><td>Suspicion</td></tr>
+<tr><td>II</td><td>International order</td><td>Suspicion</td><td>Approval</td></tr>
+</tbody></table></div>
+<p>In I the destination alone changes the verdict. In II displaying the delivery time has opposite effects in the two contexts. The last column alone supplies neither missing entry. Asking what happens when delivery takes five days would require another experiment.</p>
+<p>A record that combines an unverified account with an account that failed verification may erase the very distinction under study. Recording a conclusion is also insufficient to reconstruct its grounds.</p>
+</section>
+<section id="shop"><div class="num">04 &nbsp; / &nbsp; Restricting the design</div>
+<h2>Seven photographs and an unearned prediction</h2>
+<p>Return to gold A, black B and purse C. Hold the dress, price, positions and purchase window fixed. The <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/9f5b3d9489bd93442ffcbd9e03c7100b2c2aabef/notes/modcloth.md">Eisenbud–Harris example</a> gives exact, synthetic dress purchases per 100 assigned visits. The question is what happens on going from 010 to 110.</p>
+<div class="table"><table class="nums"><thead><tr><th>Rule</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th class="mark">110</th><th>111</th></tr></thead><tbody>
+<tr><td>10 − A + 2AB</td><td>10</td><td>10</td><td>10</td><td>10</td><td>9</td><td>9</td><td class="mark gain">11</td><td>11</td></tr>
+<tr><td>10 − A + 2ABC</td><td>10</td><td>10</td><td>10</td><td>10</td><td>9</td><td>9</td><td class="mark loss">9</td><td>11</td></tr>
+</tbody></table></div>
+<p>The reports omit the highlighted column. The predicted changes are +1 and −1. Their difference as functions is 2AB(1−C), supported precisely at the unobserved display. The AB contrast with the purse present is known to be 2. Only β<sub>AB</sub> + β<sub>ABC</sub> is determined for those two coefficients.</p>
+<p>The full cube has vanishing ideal B₀ = (A²−A, B²−B, C²−C). On the seven recorded points D it becomes</p>
+<div class="formula">I(D) = B₀ + (AB(1−C)).</div>
+<p>Indeed, the eight products that use each bit or its complement pick out the eight individual points. Restriction erases exactly one basis vector. This proves the ideal assertion and identifies ℚ[A,B,C]/I(D) with all rational tables on D. No singularity is involved.</p>
+<p>Every monomial order puts ABC above its divisor AB. A Gröbner remainder can therefore return the pair rule even if the triple rule made every purchase rate. The missing evaluation does not descend to the quotient. Requiring hierarchical models still permits both tables. On the diagonal design {00,11} the two smallest plausible hierarchical explanations of values 0,1 are already incomparable, one using A and one using B.</p>
+<p><strong>Feasible versus recorded.</strong> If C instead records “at least two accessories” and other accessories may occur, 110 is impossible. The same equation AB = ABC then holds on every feasible display. Asking for 110 now contradicts the code. If the question concerns a purse, it must be recorded separately. If the question concerns order, 111 merges all six reveal orders. Half of visitors buying at rates 14 and 8 per hundred in two orders gives 11, as does swapping the rates. Final occupancy cannot distinguish the preferred order.</p>
+<details open><summary>What Sullivant’s Markov bases contribute</summary>
+<p>For assignment <em>counts</em> keep each two-way table fixed. In binary order 000 through 111 the only possible changes are integer multiples of</p>
+<div class="formula">v = (+1, −1, −1, +1, −1, +1, +1, −1).</div>
+<p>Each adjacent pair must sum to zero in the change table. Following cube edges determines all signs. Every intermediate integer step between feasible endpoints remains nonnegative, so v and its reverse connect the fiber. The corresponding toric binomial equates the product of the four even-cell variables with the product of the four odd-cell variables in the marginal parametrization.</p>
+<p>Applying v to a <em>response</em> table cancels all lower terms and gives −β<sub>ABC</sub>. A fixed-margin reassignment can therefore probe that particular contrast. Preserving margins imposes no restriction on dress response. Nor is the log-linear condition of zero three-factor association on positive cell probabilities the same as zero additive interaction of sales rates. See <a href="https://arxiv.org/pdf/math/0401379#page=1">Hoşten and Sullivant, §1</a> and the <a href="https://github.com/bl4ckb4ll/econometrician/blob/08b880af179782f95649be0fc6705cb8e8c2bb05/notes/three-factor-displays/README.md">schedule example</a>.</p></details>
+</section>
+<section id="campaigns"><div class="num">05 &nbsp; / &nbsp; New result for the open example</div>
+<h2>Two campaigns exclude a tie while permitting both signs</h2>
+<p>The <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/9f5b3d9489bd93442ffcbd9e03c7100b2c2aabef/notes/modcloth-research.md#next-investigation">last question on the research branch</a> drops both 110 and 111. Keep the six old means 10, 10, 10, 10, 9, 9. Let the other two be 10 + d and 10 + e respectively. Both changes lie between −10 and 90. The decision still concerns d, adding gold with black present and no purse.</p>
+<p>Assume stable population means, assignment independent of potential purchases, the same eligible population and no interference. In each campaign a randomizer chooses at most three settings, then fills the slots independently given that setting. The probabilities may differ across slots and may be zero or one. Each slot is filled 2/5 of the time, each specified pair 1/4. The full pair tables are identical across campaigns. The hidden settings may differ.</p>
+<p>Suppose the two campaigns report dress purchases of <strong>9.85 and 10.10 per hundred</strong>. These are exact hypothetical releases. The two possible worlds below even agree on how often the first campaign displayed at least two accessories.</p>
+<div class="table"><table class="nums"><thead><tr><th>Possible world</th><th>x</th><th>y</th><th>d</th><th>e</th><th>β<sub>ABC</sub></th></tr></thead><tbody>
+<tr><td class="gain">Gain</td><td>1/4</td><td>3/8</td><td>+6</td><td>−2</td><td>−8</td></tr>
+<tr><td class="loss">Loss</td><td>1/4</td><td>3/20</td><td>−15/2</td><td>+5/2</td><td>+10</td></tr>
+</tbody></table></div>
+<p>Here x and y are the respective shares of <em>no purse among visits showing both pairs</em>. The first share is 1/4 in both worlds. The second share is hidden. Both systems of equations have full rank once their weights are supplied.</p>
+<figure aria-labelledby="plot-title">
+<h3 id="plot-title">Which gains are still possible?</h3>
+<div class="controls" hidden><p class="note">Choose the first campaign’s extra report J, the fraction showing at least two accessories. The second campaign’s J stays hidden.</p>
+<div id="choices" role="group" aria-label="First campaign share"><button aria-pressed="true">Hidden</button><button aria-pressed="false">13/40</button><button aria-pressed="false">4/11</button><button aria-pressed="false">3/8</button><button aria-pressed="false">37/88</button><button aria-pressed="false">7/16</button></div></div>
+<svg id="plot" role="img" aria-label="Exact feasible intervals for the change in purchases per hundred" viewBox="0 0 540 106">
+<line x1="30" y1="57" x2="520" y2="57" stroke="#859292"/>
+<path stroke="#4b5355" stroke-dasharray="3 3" d="M100 13V72"/>
+<g fill="#394448" font-size="16" font-family="system-ui,sans-serif" text-anchor="middle"><text x="30" y="84">−10</text><text x="100" y="84">0</text><text x="170" y="84">10</text><text x="240" y="84">20</text><text x="310" y="84">30</text><text x="380" y="84">40</text><text x="450" y="84">50</text><text x="520" y="84">60</text></g>
+<g id="bands" stroke-width="9" stroke-linecap="round"><path stroke="#952f45" d="M30 41H80.55556"/><path stroke="#005d59" d="M126.44444 41H496.66667"/></g>
+</svg>
+<div id="reading" aria-live="polite"><div id="values"><strong class="loss">[−10, −25/9]</strong> ∪ <strong class="gain">[34/9, 170/3]</strong></div>
+<div id="meaning" class="note">Both directions remain possible. No compatible table breaks even.</div></div>
+<figcaption>Change in purchases per 100. A dot denotes a single possible value. The gap around zero contains no feasible changes. The intervals and both boundary cases are proved below.</figcaption>
+<noscript><p>The initial chart shows the full set with J hidden. The table and proof give the results without scripting.</p></noscript></figure>
+<h3>Reconstruct the weights</h3>
+<p>Let h be the population share of 110 in one campaign. Subtracting the triple from each pair and then using the one-way totals gives the entire table.</p>
+<div class="table"><table><thead><tr><th>Cell</th><th>000</th><th>Each singleton</th><th>Each double</th><th>111</th></tr></thead>
+<tbody><tr><td>Share</td><td>3/10 + h</td><td>3/20 − h</td><td>h</td><td>1/4 − h</td></tr></tbody></table></div>
+<p>Nonnegativity alone allows 0 ≤ h ≤ 3/20. With at most three product settings the sharp range is <strong>3/80 ≤ h ≤ 3/32</strong>. So either conditional fraction 4h lies in [a,b] = [3/20,3/8].</p>
+<details open><summary>Why these weights are necessary and attainable</summary>
+<p><a href="https://seigal.github.io/seigal2018mixtures.pdf#page=3">Seigal and Montúfar, Theorem 1.1 and Corollary 1.3</a>, characterize mixtures of at most three binary product laws. For some choice of splitting slot, the two 2 × 2 slice determinants must both be nonnegative or both nonpositive. Zero is allowed. With these margins all three splits are identical. The determinants are</p>
+<div class="formula">(3/5)(h − 3/80) &nbsp; and &nbsp; (2/5)(3/32 − h).</div>
+<p>They have the required signs precisely on the stated interval. Here one can build every table in it. Put z = 20h/3, between 1/4 and 5/8. First draw a common fill probability P using the following weights, then use independent draws in the three slots.</p>
+<div class="table"><table><thead><tr><th>P</th><th>0</th><th>z</th><th>1</th></tr></thead><tbody><tr><td>Weight</td><td>3/5 − 3/(20z)</td><td>3/[20z(1−z)]</td><td>2/5 − 3/[20(1−z)]</td></tr></tbody></table></div>
+<p>These weights are nonnegative and sum to one. E[P] = 2/5, E[P²] = 1/4 and E[P²(1−P)] = 3z/20 = h. This gives actual randomizers for the witnesses. Their existence does not imply that equal slot probabilities were necessary.</p>
+</details>
+<h3>Eliminate the sales totals</h3>
+<p>If both unknown means were 10, the only deficit from 10 would come from 100 and 101. Their combined share is 3/20. The baseline is therefore 197/20. A release M equals this baseline plus hd + (1/4 − h)e. Subtract the baseline and multiply by four in each campaign to obtain</p>
+<div class="formula">0 = e + x(d−e), &nbsp; 1 = e + y(d−e).<br>1 = (y−x)(d−e).</div>
+<p>The full table is 10 − A + (1+d)AB + (e−d)ABC. Thus <strong>the releases force a nonzero three-way interaction</strong>. They even force |β<sub>ABC</sub>| ≥ 40/9 because |y−x| ≤ 9/40. Under the closure premise of §2, every compatible table generates the full eight-dimensional hierarchy. The effect of adding gold can still go either way.</p>
+<p>When x and y are known and different, d = (1−x)/(y−x) and e = −x/(y−x). For these releases, even the single bit “was y larger than x?” identifies the sign. It does not identify either magnitude.</p>
+<h3>Proof of the sharp bounds with hidden weights</h3>
+<p>For d &gt; e, put t = d−e. Then t ≥ 40/9, d = (1−x)t ≥ 34/9, and e = −xt ≥ −10 implies d ≤ 10(1−x)/x ≤ 170/3. Set x = a and let y−x range from 3/200 to 9/40. This attains the entire positive interval while respecting both rate bounds.</p>
+<p>For d &lt; e put t = e−d. Again t ≥ 40/9. Now d = −(1−x)t ≤ −25/9 and d ≥ −10. Set x = b and let x−y range from 1/16 to 9/40 to attain the entire negative interval. In both constructions the preceding randomizer realizes each weight. Taking the convex hull would put a tie back into the answer.</p>
+<h3>When one additional count suffices</h3>
+<p>The first campaign’s at-least-two share is J = 3h + 1/4 − h = 1/4 + x/2. On the gain side a feasible y must satisfy y−x ≥ max{x/10, (1−x)/90} = x/10, from bounding e below and d above. It exists exactly when b−x ≥ x/10, or x ≤ 15/44. On the loss side x−y ≥ max{(1−x)/10, x/90} = (1−x)/10. This is possible exactly when x ≥ 5/22.</p>
+<div class="table"><table><thead><tr><th>Revealed J</th><th>What follows for d</th></tr></thead><tbody>
+<tr><td>13/40 ≤ J &lt; 4/11</td><td class="gain">Gain only</td></tr>
+<tr><td>4/11 ≤ J ≤ 37/88</td><td>Either sign, no tie. At J = 3/8 the set is [−10, −15/2] ∪ [6, 30].</td></tr>
+<tr><td>37/88 &lt; J ≤ 7/16</td><td class="loss">Loss only</td></tr>
+<tr><td>Outside [13/40, 7/16]</td><td>Inconsistent with the assumed generator and margins.</td></tr></tbody></table></div>
+<p>For any fixed x, the negative interval, when feasible, is [−10, −(1−x)/(x−a)]. The positive interval, when feasible, is [(1−x)/(b−x), 10(1−x)/x]. At 4/11 the only negative alternative is −10. At 37/88 the only positive alternative is 58/3. These endpoints belong to the ambiguous region.</p>
+<details open><summary>Other releases, equal weights and zero mass</summary>
+<p>For arbitrary normalized releases rᵢ = 4(Mᵢ − 197/20), define L = e + a(d−e), H = e + b(d−e). Within the rate box the sharp set consists of two possible polygons. Either L ≤ min rᵢ ≤ max rᵢ ≤ H or the same with H and L exchanged. Each intermediate value can be assigned a feasible weight independently. A known first weight adds the line e+x(d−e) = r₁. This works for any number of otherwise uncoupled campaigns with these same margins.</p>
+<p>Known equal weights require equal releases and usually leave a line of solutions. Equal releases alone do not imply equal responses when weights can coincide. For a general both-shoes share u, the two unknown contributions are hd + (u−h)e. If u = 0 the campaign supplies no information about either. If h = 0 only e enters, and if h = u &gt; 0 only d enters. Never divide by a missing exposure. For two known rows the determinant is h₁u₂ − h₂u₁.</p>
+<p>These results use exact population quantities. Rounding, finite samples, changing populations, price changes and a direct effect of a campaign can break the conclusions. In particular a difference in campaign baselines can mimic the entire evidence for ABC.</p></details>
+</section>
+<section id="powers"><div class="num">06 &nbsp; / &nbsp; Exponents</div>
+<h2>What would force a square root?</h2>
+<p>On a bit, x<sup>α</sup> = x for every real α &gt; 0. This is equality of functions, including at zero. A fractional power is not thereby a polynomial expression in the ambient ring. Every positive exponent on each member of a product gives the same column for a fixed support. Negative exponents encounter zero. The multilinear representation chooses representatives for the observed functions and recovers no original exponent.</p>
+<h3>A price varies. Is that enough?</h3>
+<p>At inputs 1, 4 and 9, both √x and (−x² + 25x + 36)/60 give 1, 2 and 3. Both are increasing and strictly concave throughout [1,9]. At x = 6 they differ. Any finite list of distinct inputs admits interpolation by a polynomial over a field containing the input and output values. Neither more decimal places nor qualitative concavity resolves this example.</p>
+<p>Within the narrower law y = kx<sup>α</sup>, with fixed k &gt; 0 and distinct positive x₁,x₂, the ratio y₂/y₁ = (x₂/x₁)<sup>α</sup> determines α uniquely. The pair (1,1),(4,2) forces α = 1/2 <em>inside that class</em>. A physical justification for the class would be a continuous positive response whose multiplier under scaling x by s depends only on s. Scaling twice forces multiplicativity of the multiplier. In logarithmic coordinates it is additive and continuous, hence linear. This gives the power law without specifying the exponent in advance.</p>
+<h3>A power forced by the reports themselves</h3>
+<p>In one independently randomized setting let p,q,r ∈ (0,1) be slot probabilities. Keep only u = pq, v = pr, w = qr. The probability of all three, t = pqr, obeys</p>
+<div class="formula">t² = uvw, &nbsp; t = √(uvw).<br>p = t/w, &nbsp; q = t/v, &nbsp; r = t/u.</div>
+<p>Positivity chooses the root. The recovered probabilities must still be below one. No rational function of the freely varying reports can give t. The factor u has odd multiplicity in uvw and even multiplicity in every rational square. The feasible reports contain an open set by the inverse formulas, so a rational identity there would be an identity after clearing denominators.</p>
+<p>Two edges alone fail. The settings (1/2,1/2,1/2) and (1/3,3/4,3/4) give u = v = 1/4 with triples 1/8 and 3/16. One extra singleton p together with w would instead give t = pw. Pooling settings also breaks the derivation. Pick the common fill probability 1/10 or 7/10 with equal weights. All three pair rates are 1/4, but the pooled triple is 43/250, whereas the single-setting formula gives 1/8.</p>
+<p>The <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/9f5b3d9489bd93442ffcbd9e03c7100b2c2aabef/notes/modcloth-powers.md">repository’s power calculation</a> goes further. With stable corner means, independent assignment makes the average response multilinear in p,q,r. Substituting the inverse expresses it as</p>
+<div class="formula">β₀ + β<sub>AB</sub>u + β<sub>AC</sub>v + β<sub>BC</sub>w<br>+ √(uvw) (β<sub>ABC</sub> + β<sub>A</sub>/w + β<sub>B</sub>/v + β<sub>C</sub>/u).</div>
+<p>Over freely varying settings the square-root part disappears precisely when all four odd-order coefficients vanish. Multiply the parenthesis by uvw to get four distinct monomials. A pure main effect can thus require a radical, and a pure pair effect can be polynomial in the reports. The fractional power says which measurements were retained.</p>
+<details open><summary>How far the exponent argument generalizes</summary>
+<p>For independently variable positive quantities, list the integer exponent vectors of the recorded monomials as rows of a matrix E. Let v be an integer exponent vector for the target. In logs the reports are E times the input. If v lies outside the rational row span, a direction in ker E changes the target and leaves every report fixed. If v lies in the span, solving for it gives a rational-power monomial formula. Rational and real membership agree here by elimination over ℚ.</p>
+<p>The least integer k &gt; 0 for which kv is an integer combination of rows is the least common denominator achievable in such a formula. It is also the smallest k making the k-th power of the target a rational function of the reports. Indeed, multiply a proposed rational formula through by its denominator. The exponents on one side then lie in the row lattice and those on the other in its translate by kv. Distinct Laurent monomials are linearly independent on a positive open set. Disjoint cosets cannot agree. This proves the stronger necessity. Smith normal form computes the lattice membership. For the three pairs the determinant has magnitude two and (1,1,1) lies in the odd coset.</p>
+<p>This concerns multiplicative measurements on an open positive domain. Zero cells, constrained inputs, mixtures and arbitrary powers of sums require separate analysis. For example A+B can be 2, even though A and B are bits. The coefficient of AB in (A+B)<sup>α</sup> is 2<sup>α</sup>−2 for α &gt; 0. The operation that was raised to a power is part of the model.</p></details>
+<h3>When the exponent is a property of a branch</h3>
+<p>The <a href="https://github.com/walnut-burgundy/fulton/blob/5ae8ae3a5ca7e827c8208daa42839ae4e8233e65/notes/cnc-constraint-fibers.md">two-link arm in Fulton</a> has lengths 2 and 1, end distance s and elbow height H. Subtracting the two circle equations gives horizontal elbow coordinate (s² + 3)/(2s), so</p>
+<div class="formula">H² = (9−s²)(s²−1)/(4s²).<br>As s increases to 3, &nbsp; H²/(3−s) → 4/3.</div>
+<p>Height magnitude starts with (2/√3)√(3−s). Squared height starts linearly. Averaging the two signed heights equally gives zero. At s = 3 the fiber has equation H² = 0. The same doubled fiber occurs in Y² = X, Y² = X² and Y² = X³ over X = 0. Their positive branches have powers 1/2, 1 and 3/2. Even the multiplicity of the fiber fails to identify the exponent. The curve Y² = X is smooth at the origin. A fractional exponent need not indicate a singular curve.</p>
+<p>In general suppose the input and response changes along a chosen branch start as aτᵐ and bτⁿ, with nonzero coefficients and positive integer orders. Dividing by those leading terms and taking magnitudes shows that the leading power is n/m, with multiplier |b|/|a|<sup>n/m</sup>. A regular reparametrization of the branch preserves both orders. The measured input and response still matter. In the <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/b3a22b6555c658ab5c4b39a253a2c36a952dd7a4/books/eisenbud-commutative-algebra/notes/05-worked-examples.md">Eisenbud cusp</a> X = τ², Y = τ³, the normalization parameter τ = Y/X is already in the fraction field. Recording X alone loses the sign and adjoining √X enlarges that field. Normalizing the X-line would leave it unchanged.</p>
+<p>Local and global recovery also differ. The <a href="https://github.com/walnut-burgundy/fulton/blob/5ae8ae3a5ca7e827c8208daa42839ae4e8233e65/sources/fulton-intersection-theory/experiments/linkage-and-offset.m2">Fulton offset example</a> maps both t = ±3/4 to (0,41/32) with derivative (9/25)(1,t) at each point. Each branch is locally regular. Their observed points coincide. Conversely t ↦ t³ is one-to-one on ℝ with zero derivative at zero. Jacobian rank by itself does not decide global identification.</p>
+</section>
+<section id="evidence"><div class="num">07 &nbsp; / &nbsp; Repository evidence</div>
+<h2>Where computation earns its keep</h2>
+<p><strong>There is already an interaction-specific run.</strong> I checked the December 26 <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/actions/runs/51907637373/job/160485330674">hosted job and log</a>. It checked out the Eisenbud–Harris research branch at <code>9f5b3d9</code>. Its <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/9f5b3d9489bd93442ffcbd9e03c7100b2c2aabef/.github/workflows/modcloth.yml">workflow</a> pins the <a href="https://github.com/isomorphisms/flexible-pipes/blob/5f4f4c4dba34b993040af6f233bf4a5e04f7199e/pipelines/modcloth-pooled.json">Flexible Pipes recipe</a> at <code>5f4f4c4</code> and <a href="https://github.com/bl4ckb4ll/econometrician/blob/08b880af179782f95649be0fc6705cb8e8c2bb05/notes/three-factor-displays/check_pooled.pi">Econometrician’s Ithon checker</a> at <code>08b880a</code>. All three stages exited successfully.</p>
+<div class="table"><table><thead><tr><th>Evidence</th><th>What it establishes</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/9f5b3d9489bd93442ffcbd9e03c7100b2c2aabef/notes/modcloth.m2">Design</a></td><td>Macaulay2 1.22 intersected point ideals, compared the cube and seven displays, reduced monomials and checked opposite decisions and the alternating contrast.</td></tr>
+<tr><td><a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/9f5b3d9489bd93442ffcbd9e03c7100b2c2aabef/notes/modcloth-pooled.m2">Measurement</a></td><td>Eliminated hidden probabilities, checked the triangle relation, pooled discrepancy, determinant identities and test cases for the <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/9f5b3d9489bd93442ffcbd9e03c7100b2c2aabef/notes/modcloth-settings.m2">one-missing-cell bounds</a>.</td></tr>
+<tr><td>Independent check</td><td>Ithon checked 601 assignment tables on a 1/4000 grid, found 564 compatible with the older sales report and matched four output rows. The grid is a verification device. The bounds over the continuum require proof.</td></tr>
+</tbody></table></div>
+<p>The code is on <code>notes/modcloth-design-ideals</code>, <code>research/modcloth-pooled</code> and <code>experiments/three-factor-displays</code>. The workflow uses the exploratory runner with supplied commands. Its receipt says <code>qualified_operation: false</code>. This proves a caller can run a specified research recipe. I found no general mechanism choosing Macaulay2, specifying scientific variables or interpreting identifiability on its own.</p>
+<p class="note">The earlier <a href="https://github.com/isomorphisms/flexible-pipes/pull/109">isomorphisms/flexible-pipes PR #109, “Run Fulton CNC acceptance through compiled Grease”</a> and <a href="https://github.com/isomorphisms/ai-ci/pull/256">isomorphisms/ai-ci PR #256, “Independently accept Fulton CNC research and pole continuation”</a> cover three producers and the pole diagnostic. The 17 + 9 rejected records concern those checks. They supply no acceptance count for ModCloth.</p>
+<h3>A worked limit of elimination</h3>
+<p>From §5 take the ideal in ℚ[x,y,d,e] generated by e+x(d−e) and e+y(d−e)−1. Eliminate x,y. The resulting ideal in ℚ[d,e] is <strong>zero</strong>. Indeed every d ≠ e has a solution without inequalities, so any polynomial vanishing on that projection vanishes identically. Yet adjoining d−e to the original ideal gives the unit ideal, proving equality impossible. And the point d = 0, e = 1, x = 1, y = 0 satisfies the equations but violates the weight bounds.</p>
+<p>Thus a zero elimination ideal misses even an excluded diagonal. With x = 1/4 it gives the line d + 3e = 0. The real feasible projection onto d is only [−10, −15/2] ∪ [6, 30]. This example identifies the division of labor precisely. Use <a href="https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/_normal_spforms.html">normal forms</a> for equality modulo an ideal, <a href="https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Elimination/html/_eliminate.html">elimination</a> for polynomial consequences, and feasibility arguments for inequalities, exclusions and signs. A hand proof using the interval suffices here. More general polynomial inequalities can require real quantifier elimination.</p>
+<h3>Checks performed for this note</h3>
+<p>The companion directory includes two independent local calculations. SymPy 1.14.0 checked rational Gröbner bases, ranks, the two-campaign eliminations, the generator moments, the arm limit and offset derivatives. A standard-library fractions calculation reconstructed all 256 binary verdict tables, counted the 20 downward-closed families and reproduced the older grid and four rows. It also intersected the new half-planes directly, reconstructing all eight cells, all twelve pair entries and both sales totals for 1,216 distinct vertex witnesses across the hidden, specified and test-grid cases.</p>
+<p>The checks directory includes both outputs and the proposed Macaulay2 source for the new equations. The new script remains untested. The hosted run predates the two-campaign solution.</p>
+<h3>What remains to be supplied</h3>
+<p>Each comparison requires a precise intervention. Turning a slot off, recording a different summary, concealing a delivery time and changing a delivery time answer different questions. Studying the shopper’s own comparisons would also require evidence about which alternatives the shopper considered.</p>
+<p>For the mathematics, the named-factor theorem assumes a product design. On a constrained feasible set, a fixing may take an admissible row outside that set. One must specify the context changes that really remain available, form their action on the feasible tables, and then classify the invariant subspaces. For the pooled example the next boundary is an assignment policy coupling the two campaigns. It could forbid freely combining any two feasible weights. The two polygons above would then need a new joint feasibility proof.</p>
+<p>For a larger automated study, carry the feasible domain, observed summary, target, and restrictions on the latent settings with each calculation. Require either a recovery argument or a pair of compatible witnesses with distinct target values. Keep inequalities and excluded denominators alongside each ideal. A result based only on the shortest remainder, the Jacobian rank, or the convex hull would fail one of the examples above.</p>
+<h3>Further repository guide</h3>
+<ul class="source">
+<li><a href="https://github.com/walnut-burgundy/Eisenbud-Harris/issues/1">Eisenbud–Harris research questions</a> and <a href="https://github.com/walnut-burgundy/Eisenbud-Harris/blob/b3a22b6555c658ab5c4b39a253a2c36a952dd7a4/books/eisenbud-commutative-algebra/notes/03-grobner-bases-and-differentials.md">Gröbner bases and differentials</a>. For the connection to experimental design see <a href="https://pure.tue.nl/ws/files/4282162/548479.pdf">Pistone, Riccomagno and Wynn on aliasing</a>.</li>
+<li><a href="https://github.com/one-room-schoolhouse/stacks-project/blob/4bee95e987e2ccfd3798284054a5788f6cb5b11b/algebra.tex#L2478-L2489">Stacks, Chinese remainder theorem</a> explains why distinct point ideals give a product of fields. <a href="https://github.com/one-room-schoolhouse/stacks-project/blob/4bee95e987e2ccfd3798284054a5788f6cb5b11b/morphisms.tex#L730-L735">The affine scheme-theoretic image</a> clarifies the kernel calculation.</li>
+<li><a href="https://github.com/walnut-burgundy/fulton/issues/8">Fulton’s intersection question</a> concerns overlapping constraint loci. <a href="https://github.com/walnut-burgundy/fulton/issues/1">Regression on permutations</a> concerns ordered displays. With three items the signed sum over the six orders cancels every additive item-position contribution because each placement occurs once in either parity. “Gold before black” alone survives, occurring twice on one side and once on the other. A surviving contrast need not require a three-item mechanism.</li>
+<li><a href="https://github.com/bl4ckb4ll/econometrician/issues/71">Econometrician on discarded coordinates</a> and <a href="https://github.com/bl4ckb4ll/econometrician/issues/63">its local response question</a> separate omitted causes from first-order sensitivity. In <a href="https://github.com/fuego-ironworks/gym/pull/63">fuego-ironworks/gym PR #63, “Expose eight-step Pythia LoRA learning dynamics and instability”</a>, (B+ΔB)(A+ΔA)−BA contains the exact mixed increment ΔBΔA. Multiplication was stipulated by the architecture, giving a scientific reason to keep it.</li>
+</ul>
+</section>
+</main><footer>Examples use exact arithmetic. Only the source links require a network connection.</footer>
+<script>
+const cases=[
+[[[-10,-25/9,'[−10, −25/9]'],[34/9,170/3,'[34/9, 170/3]']],'Both directions remain possible. No compatible table breaks even.'],
+[[[34/9,170/3,'[34/9, 170/3]']],'The first weight is already the smallest possible. The second must be larger.'],
+[[[-10,-10,'{−10}'],[68/13,34,'[68/13, 34]']],'At this boundary the only loss requires zero sales at display 110.'],
+[[[-10,-15/2,'[−10, −15/2]'],[6,30,'[6, 30]']],'The two examples above attain −7½ and +6. Knowing this count leaves both signs possible.'],
+[[[-10,-145/42,'[−10, −145/42]'],[58/3,58/3,'{58/3}']],'At this boundary the only gain requires zero sales at display 111.'],
+[[[-10,-25/9,'[−10, −25/9]']],'The first weight is already the largest possible. The second must be smaller.']
+];
+document.querySelector(".controls").hidden=false;
+const buttons=Array.from(document.querySelectorAll('#choices button'));
+function render(selected){
+ const [intervals,meaning]=cases[selected];
+ buttons.forEach((button,index)=>button.setAttribute('aria-pressed',String(index===selected)));
+ document.getElementById('bands').innerHTML=intervals.map(([lo,hi])=>lo===hi?
+ '<circle cx="'+(100+7*lo)+'" cy="41" r="5.6" fill="'+(lo<0?'#952f45':'#005d59')+'"/>':
+ '<path stroke="'+(lo<0?'#952f45':'#005d59')+'" d="M'+(100+7*lo)+' 41H'+(100+7*hi)+'"/>').join('');
+ document.getElementById('values').innerHTML=intervals.map(([lo,hi,label])=>'<strong class="'+(lo<0?'loss':'gain')+'">'+label+'</strong>').join(' ∪ ');
+ document.getElementById('meaning').textContent=meaning;
+ document.getElementById('plot').setAttribute('aria-label','J '+ buttons[selected].textContent +'. Feasible gains '+intervals.map(t=>t[2]).join(' or '));
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>render(i)));
+render(0);
+</script></body></html>
